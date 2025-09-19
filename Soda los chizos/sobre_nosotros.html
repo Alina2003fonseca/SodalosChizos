@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre Nosotros | Soda a los Chizos</title>
+  <link rel="icon" type="image/png" href="img/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fffaf3;
+      color: #333;
+    }
+
+    /* ===== Header ===== */
+    header {
+      background: #121212;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .logo img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      margin-right: 20px;
+      animation: flotar 3s ease-in-out infinite;
+      transition: transform .3s ease;
+    }
+    .logo img:hover { transform: scale(1.05); }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    nav ul { list-style: none; display: flex; gap: 20px; }
+
+    /* ===== Píldoras del menú ===== */
+    :root{ --pill-g1:#ff8a00; --pill-g2:#ff3d3d; }
+
+    nav a.btn-pill{
+      --g1: var(--pill-g1); --g2: var(--pill-g2);
+      display:inline-flex; align-items:center; gap:.55rem;
+      padding:.62rem 1.15rem; border-radius:999px;
+      color:#fff; text-decoration:none; font-weight:600; letter-spacing:.2px;
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12);
+      transition:transform .2s, box-shadow .2s, filter .2s, background .2s, color .2s;
+    }
+    nav a.btn-pill .badge{
+      display:inline-grid; place-items:center; width:1.55rem; height:1.55rem; border-radius:50%;
+      background:rgba(0,0,0,.22); font-size:.95rem; line-height:1;
+    }
+    nav a.btn-pill:hover{
+      background:linear-gradient(135deg,var(--g1),var(--g2));
+      box-shadow:0 8px 18px rgba(255,90,54,.35); transform:translateY(-2px); color:#fff;
+    }
+    nav a.btn-pill.is-filled{
+      background:linear-gradient(135deg,var(--g1),var(--g2));
+      box-shadow:0 8px 18px rgba(255,90,54,.35); color:#fff;
+    }
+    nav a.btn-pill:focus-visible{ outline:3px solid rgba(255,138,0,.45); outline-offset:3px; }
+
+    /* Variantes de color (opcional) */
+    nav a.pill-blue{  --g1:#6a8dff; --g2:#1e63ff; }
+    nav a.pill-green{ --g1:#12d1a0; --g2:#0ea95a; }
+    nav a.pill-purple{ --g1:#9b6bff; --g2:#6b3dff; }
+
+    /* ===== Contenido ===== */
+    .contenido {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+      animation: aparecer 1.2s ease-in-out;
+    }
+    .contenido h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      color: #8b3a3a;
+    }
+    .contenido p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    .equipo { display: flex; justify-content: center; margin-top: 30px; }
+    .miembro {
+      background: #fff8f0;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 260px;
+    }
+    .miembro img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      animation: flotar-foto 3s ease-in-out infinite;
+    }
+
+    @keyframes flotar-foto {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .miembro h3 { font-size: 1.2rem; color: #8b3a3a; margin-bottom: 6px; }
+    .miembro p  { font-size: 0.95rem; color: #555; }
+
+    @keyframes aparecer {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Footer unificado ===== */
+    footer {
+      background: #121212;
+      color: white;
+      padding: 28px 0 18px;
+      margin-top: 60px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 40px;
+      align-items: start;
+    }
+    .footer-col h4 { margin-bottom: 12px; font-size: 1.05rem; }
+    .footer-col p {
+      margin: 6px 0; font-size: 0.95rem; color: #e9e9e9;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .footer-col a {
+      color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px;
+      margin: 6px 0; font-weight: 500; transition: opacity .2s ease, transform .2s ease;
+    }
+    .footer-col a:hover { opacity: .9; transform: translateY(-1px); }
+    .footer-col img.icon { width: 22px; height: 22px; object-fit: contain; }
+    .footer-copy { align-self: center; text-align: right; color: #aaa; font-size: 0.9rem; white-space: nowrap; }
+
+    @media (max-width: 900px) {
+      .footer-inner { grid-template-columns: 1fr; gap: 20px; }
+      .footer-copy   { text-align: left; white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="img/logo.png" alt="Logo de la soda">
+    </div>
+    <nav>
+      <ul>
+        <li><a class="btn-pill pill-blue"   href="index.html"><i class="fa-solid fa-house"></i> <span>Inicio</span></a></li>
+        <li><a class="btn-pill"             href="menu.html"><i class="fa-solid fa-utensils"></i> <span>Menú</span></a></li>
+        <li><a class="btn-pill"             href="tipico.html"><span>Semana Patria</span> <span class="badge">🍽️</span></a></li>
+        <li><a class="btn-pill is-filled pill-purple" href="sobre_nosotros.html"><i class="fa-solid fa-people-group"></i> <span>Sobre Nosotros</span></a></li>
+        <li><a class="btn-pill pill-green"  href="contacto.html"><i class="fa-solid fa-envelope"></i> <span>Contacto</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="contenido">
+    <h1>¡Conocé Nuestra Historia!</h1>
+    <p>
+      Soda a los Chizos nació como un pequeño emprendimiento familiar, impulsado por el deseo de compartir platillos con sabor casero, de esos que llenan el alma. Con esfuerzo, cariño y recetas heredadas, comenzamos sirviendo a vecinos y amigos, y poco a poco fuimos creciendo gracias al apoyo de quienes creyeron en nosotros desde el primer día.
+    </p>
+    <p>
+      Nuestro nombre representa ese espíritu cercano, sencillo y auténtico que define nuestra cocina. Aquí no solo servimos comida, servimos amor, tradición y momentos que se quedan en la memoria. Gracias por acompañarnos en esta aventura tan especial, que nació del corazón y sigue creciendo gracias a vos.
+    </p>
+
+    <div class="equipo">
+      <div class="miembro">
+        <img src="img/bella.png" alt="Fundadora">
+        <h3>Doña Bellanit Fonseca</h3>
+        <p>Fundadora y cocinera principal. Su sazón, amor y tradición viven en cada receta.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p><i class="fa-solid fa-location-dot" style="color:#ff5fd2;"></i> Heredia, San Isidro</p>
+        <p><i class="fa-solid fa-phone" style="color:#ff5fd2;"></i> +506 2268-1479</p>
+        <p><i class="fa-solid fa-envelope" style="color:#b388ff;"></i> soda@loschizos.com</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <a href="https://www.facebook.com/sodaloschizos" target="_blank">
+          <img class="icon" src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"> Facebook
+        </a>
+        <a href="https://www.tiktok.com/@sodaloschizos" target="_blank">
+          <img class="icon" src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok"> TikTok
+        </a>
+        <a href="https://www.ubereats.com/cr/store/soda-los-chizos/iAvwfp6mR6egpPCGGM0mtQ" target="_blank">
+          <i class="fa-solid fa-utensils" style="font-size:20px;color:#6bd05e;"></i> Uber Eats
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <p>Comida típica</p>
+        <p>Encargos especiales</p>
+        <p>Panadería artesanal</p>
+      </div>
+
+      <div class="footer-copy">
+        © 2025 Soda a los Chizos. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- (Opcional) Si preferís marcar activo por JS en todas las páginas:
+  <script>
+    (function() {
+      const here = location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('nav a.btn-pill').forEach(a => {
+        const file = (a.getAttribute('href') || '').split('/').pop();
+        if (file === here && !a.classList.contains('is-filled')) a.classList.add('is-filled');
+      });
+    })();
+  </script>
+  -->
+</body>
+</html>

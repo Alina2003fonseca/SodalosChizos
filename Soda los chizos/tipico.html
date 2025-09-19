@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semana Típica | Soda los Chizos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="icon" type="image/png" href="img/logo.png" />
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      min-height:100vh; display:flex; flex-direction:column;
+      font-family:'Poppins',sans-serif; background:#0f0f0f; color:#fff; line-height:1.6;
+    }
+
+    /* ===== HEADER ===== */
+    header{
+      background:#121212;color:#fff;padding:20px 40px;
+      display:flex;justify-content:space-between;align-items:center
+    }
+    .logo img{
+      height:110px;width:110px;object-fit:contain;margin-right:18px;
+      animation:flotar 3s ease-in-out infinite;transition:transform .3s ease
+    }
+    @keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    nav ul{list-style:none;display:flex;gap:20px;margin:0;padding:0}
+
+    /* ===== Píldoras ===== */
+    :root{ --pill-g1:#ff8a00; --pill-g2:#ff3d3d; }
+    nav a.btn-pill{
+      --g1: var(--pill-g1); --g2: var(--pill-g2);
+      display:inline-flex; align-items:center; gap:.55rem;
+      padding:.62rem 1.15rem; border-radius:999px; color:#fff; text-decoration:none;
+      font-weight:600; letter-spacing:.2px;
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12);
+      transition:transform .2s, box-shadow .2s, background .2s, color .2s;
+    }
+    nav a.btn-pill .badge{
+      display:inline-grid; place-items:center; width:1.55rem; height:1.55rem; border-radius:50%;
+      background:rgba(0,0,0,.22); font-size:.95rem; line-height:1;
+    }
+    nav a.btn-pill:hover,
+    nav a.btn-pill.is-filled{
+      background:linear-gradient(135deg,var(--pill-g1),var(--pill-g2));
+      box-shadow:0 8px 18px rgba(255,90,54,.35); color:#fff;
+    }
+    nav a.pill-blue{  --pill-g1:#6a8dff; --pill-g2:#1e63ff; }
+    nav a.pill-green{ --pill-g1:#12d1a0; --pill-g2:#0ea95a; }
+    nav a.pill-purple{ --pill-g1:#9b6bff; --pill-g2:#6b3dff; }
+
+    /* ===== HERO ===== */
+    .hero{ position:relative; overflow:hidden; padding:0; box-shadow:0 8px 20px rgba(0,0,0,.5) }
+    .hero-carousel{ position:relative; height:clamp(320px, 42vh, 520px); overflow:hidden; }
+    .hero-slide{ position:absolute; inset:0; opacity:0; transition:opacity .7s ease; z-index:0; }
+    .hero-slide.active{ opacity:1; z-index:1; }
+    .hero-slide img{
+      width:100%; height:100%; object-fit:cover; object-position:center; display:block;
+      image-rendering:auto; -webkit-user-drag:none; user-select:none;
+    }
+    .hero-overlay{
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,.22) 0%, rgba(0,0,0,.52) 65%, rgba(0,0,0,.65) 100%);
+      z-index:2;
+    }
+    .hero-content{ position:absolute; inset:0; z-index:3; display:grid; place-items:center; text-align:center; padding:24px; }
+    .hero-content h1{ font-size:2.8rem; margin-bottom:12px; color:#fff; text-shadow:0 2px 16px rgba(0,0,0,.65); }
+    .hero-content p{font-size:1.15rem; color:#f5f5f5; text-shadow:0 1px 10px rgba(0,0,0,.5);}
+    .hero-ctrl{ position:absolute; z-index:4; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.35); color:#fff; cursor:pointer; display:grid; place-items:center; font-size:20px; }
+    .hero-ctrl.prev{ left:14px; } .hero-ctrl.next{ right:14px; }
+    .hero-dots{ position:absolute; z-index:4; left:50%; transform:translateX(-50%); bottom:12px; display:flex; gap:8px; }
+    .hero-dots button{ width:9px; height:9px; border-radius:50%; border:none; cursor:pointer; background:rgba(255,255,255,.45); }
+    .hero-dots button[aria-current="true"]{ background:#fff; transform:scale(1.2); }
+
+    /* ===== MODAL Semana Patria ===== */
+    .modal-overlay{
+      position:fixed; inset:0; background:rgba(0,0,0,.55); backdrop-filter:blur(2px);
+      display:none; align-items:center; justify-content:center; z-index:9999;
+    }
+    .modal-overlay.show{ display:flex; }
+    .modal{
+      background:#fffefb; color:#333; width:min(92vw, 360px);
+      border-radius:18px; padding:24px 22px; box-shadow:0 18px 40px rgba(0,0,0,.35);
+      text-align:center; animation:pop .25s ease-out;
+    }
+    @keyframes pop{ from{ transform:scale(.96); opacity:.6 } to{ transform:scale(1); opacity:1 } }
+    .modal h3{ font-size:1.2rem; color:#c0392b; margin-bottom:10px }
+    .modal p{ font-size:.97rem; color:#444; }
+    .modal .cta{ margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    .btn{ border:none; cursor:pointer; padding:10px 16px; border-radius:999px; font-weight:700; }
+    .btn-primary{ background:linear-gradient(135deg,#ff8a00,#ff3d3d); color:#fff; }
+    .btn-ghost{ background:#f1f1f1; color:#333; }
+
+    /* ===== CONTENIDO / FOOTER ===== */
+    main{flex:1}
+    .semana-tipica{ display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px;padding:46px 40px }
+    .dia{ background:#1a1a1a;border-radius:16px;padding:22px; box-shadow:0 8px 24px rgba(0,0,0,.35); transition:transform .3s, box-shadow .3s }
+    .dia:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(255,90,54,.28)}
+    .dia h2{font-size:1.35rem;margin-bottom:10px;color:#ff8a00}
+    .dia p{font-size:1rem;color:#ccc}
+
+    footer{ background:#121212;color:#fff;padding:28px 0 18px;border-top:1px solid rgba(255,255,255,.06) }
+    .footer-inner{ max-width:1400px;margin:0 auto;padding:0 140px; display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:60px;align-items:start }
+    .footer-col h4{margin:0 0 12px;font-size:1.05rem;font-weight:700}
+    .footer-col p{margin:6px 0;color:#e8e8e8;font-size:.95rem;display:flex;align-items:center;gap:10px}
+    .footer-col a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;margin:6px 0;font-weight:500}
+    .footer-col img.icon{width:22px;height:22px;object-fit:contain;display:block}
+    .ico-pin,.ico-phone{color:#ff5fd2}.ico-mail{color:#b388ff}
+    .footer-copy{align-self:center;text-align:right;color:#a9a9a9;font-size:.92rem;white-space:nowrap}
+    @media (max-width:1100px){ .footer-inner{padding:0 28px;grid-template-columns:1fr;gap:20px} .footer-copy{text-align:left;white-space:normal} }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo"><img src="img/logo.png" alt="Soda los Chizos"></div>
+    <nav>
+      <ul>
+        <li><a class="btn-pill pill-blue"  href="index.html"><i class="fa-solid fa-house"></i><span> Inicio</span></a></li>
+        <li><a class="btn-pill"           href="menu.html"><i class="fa-solid fa-utensils"></i><span> Menú</span></a></li>
+        <!-- Este botón abre SIEMPRE el modal -->
+        <li><a class="btn-pill is-filled" href="tipico.html#patria" id="btnSemana"><span>Semana Típica</span><span class="badge">🍽️</span></a></li>
+        <li><a class="btn-pill pill-purple" href="sobre_nosotros.html"><i class="fa-solid fa-people-group"></i><span> Sobre Nosotros</span></a></li>
+        <li><a class="btn-pill pill-green"  href="contacto.html"><i class="fa-solid fa-envelope"></i><span> Contacto</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-carousel" id="heroCarousel">
+      <div class="hero-slide active"><img src="img/cr.png"         alt="Cocina tica" loading="eager" fetchpriority="high" decoding="async"></div>
+      <div class="hero-slide"><img src="img/chorreadas.jpg" alt="Chorreadas doradas al comal" loading="lazy" decoding="async"></div>
+      <div class="hero-slide"><img src="img/pinto.png"      alt="Gallo pinto con acompañamientos" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div>
+        <h1>Semana Típica</h1>
+        <p>Descubrí nuestros platillos de cada día de la semana.</p>
+      </div>
+    </div>
+    <button class="hero-ctrl prev" aria-label="Anterior" id="prevBtn">‹</button>
+    <button class="hero-ctrl next" aria-label="Siguiente" id="nextBtn">›</button>
+    <div class="hero-dots" id="heroDots" role="tablist" aria-label="Selector de slide"></div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <main class="semana-tipica" id="lista-platillos">
+    <section class="dia"><h2>Martes</h2><p>Sopa negra con huevo duro y arroz con aguacate.</p></section>
+    <section class="dia"><h2>Miércoles</h2><p>Olla de carne con arroz blanco y aguacate.</p></section>
+    <section class="dia"><h2>Jueves</h2><p>Arroz con pollo, ensalada rusa y tajadas de plátano.</p></section>
+    <section class="dia"><h2>Viernes</h2><p>Pescado empanizado con papas fritas y ensalada fresca.</p></section>
+    <section class="dia"><h2>Sábado</h2><p>Chifrijo con tortillas tostadas y guacamole.</p></section>
+    <section class="dia"><h2>Domingo</h2><p>Tamales tradicionales y café chorreado.</p></section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p><i class="fa-solid fa-location-dot ico-pin"></i> Heredia, San Isidro</p>
+        <p><i class="fa-solid fa-phone ico-phone"></i> +506 2268-1479</p>
+        <p><i class="fa-solid fa-envelope ico-mail"></i> soda@loschizos.com</p>
+      </div>
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <a href="https://www.facebook.com/sodaloschizos" target="_blank" rel="noopener">
+          <img class="icon" src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"> Facebook
+        </a>
+        <a href="https://www.tiktok.com/@sodaloschizos" target="_blank" rel="noopener">
+          <img class="icon" src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok"> TikTok
+        </a>
+        <a href="https://www.ubereats.com/cr/store/soda-los-chizos/iAvwfp6mR6egpPCGGM0mtQ" target="_blank" rel="noopener">
+          <i class="fa-solid fa-utensils" style="font-size:20px;color:#6bd05e;"></i> Uber Eats
+        </a>
+      </div>
+      <div class="footer-col"><h4>Servicios</h4><p>Comida típica</p><p>Encargos especiales</p><p>Panadería artesanal</p></div>
+      <div class="footer-copy">© 2025 Soda a los Chizos. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- MODAL Semana Patria -->
+  <div class="modal-overlay" id="modalPatria" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="patriaTitle">
+      <h3 id="patriaTitle">🇨🇷 ¡Semana Patria en los Chizos!</h3>
+      <p>
+        Setiembre es <strong>mes patrio</strong>. No te quedés sin venir a <strong>Soda los Chizos</strong>:
+        celebrá con chorreadas, gallo pinto y más platillos típicos hechos con cariño.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#lista-platillos">Ver platillos</a>
+        <button class="btn btn-ghost" id="cerrarPatria">¡Pura vida!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ===== Carrusel ===== */
+      const slides = [...document.querySelectorAll('.hero-slide')];
+      const dotsWrap = document.getElementById('heroDots');
+      const prev = document.getElementById('prevBtn');
+      const next = document.getElementById('nextBtn');
+      const hero = document.getElementById('hero');
+
+      const AUTOPLAY_MS = 6000;
+      let i = 0, timer;
+
+      slides.forEach((_, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Ir al slide ${idx+1}`);
+        b.addEventListener('click', () => show(idx, true));
+        dotsWrap.appendChild(b);
+      });
+      const dots = [...dotsWrap.children];
+
+      function show(n, manual=false){
+        slides[i].classList.remove('active');
+        dots[i].setAttribute('aria-current','false');
+        i = (n + slides.length) % slides.length;
+        slides[i].classList.add('active');
+        dots[i].setAttribute('aria-current','true');
+        if (manual) { restart(); }
+      }
+      const nextSlide = () => show(i+1);
+      const prevSlide = () => show(i-1);
+
+      function start(){ timer = setInterval(nextSlide, AUTOPLAY_MS); }
+      function stop(){ clearInterval(timer); }
+      function restart(){ stop(); start(); }
+
+      prev.addEventListener('click', prevSlide);
+      next.addEventListener('click', nextSlide);
+      hero.addEventListener('mouseenter', stop);
+      hero.addEventListener('mouseleave', start);
+      document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+
+      dots[0].setAttribute('aria-current','true');
+      start();
+
+      /* ===== Modal Semana Patria ===== */
+      const modal   = document.getElementById('modalPatria');
+      const btnOpen = document.getElementById('btnSemana');
+      const btnClose= document.getElementById('cerrarPatria');
+
+      function abrirModal(){
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+        stop();
+      }
+      function cerrarModal(){
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+        start();
+      }
+
+      // Abrir SIEMPRE al tocar "Semana Típica"
+      btnOpen.addEventListener('click', (e)=>{
+        e.preventDefault(); // no navegar
+        history.replaceState(null,'',location.pathname); // limpiar #patria si aparece
+        abrirModal();
+      });
+
+      // Cerrar SOLO con “¡Pura vida!”
+      btnClose.addEventListener('click', cerrarModal);
+
+      // Abrir si llegan con #patria en la URL
+      if (location.hash === '#patria') {
+        abrirModal();
+        history.replaceState(null,'',location.pathname);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soda a los Chizos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/logo.png" />
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:#f8f9fa;color:#333}
+
+    /* ===== Header ===== */
+    header{
+      background:#121212;color:#fff;padding:20px 40px;
+      display:flex;justify-content:space-between;align-items:center
+    }
+    .logo{display:flex;align-items:center;font-size:1.8rem;font-weight:700}
+    .logo img{
+      width:120px;height:120px;margin-right:20px;object-fit:contain;
+      animation:flotar 3s ease-in-out infinite;transition:transform .3s ease
+    }
+    .logo img:hover{transform:scale(1.1)}
+    @keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    nav ul{list-style:none;display:flex;gap:25px;margin:0;padding:0}
+
+    /* ===== Píldoras del menú (reutilizable) ===== */
+    :root{ --pill-g1:#ff8a00; --pill-g2:#ff3d3d; }
+
+    nav a.btn-pill{
+      --g1: var(--pill-g1); --g2: var(--pill-g2);
+      display:inline-flex; align-items:center; gap:.55rem;
+      padding:.62rem 1.15rem; border-radius:999px; color:#fff; text-decoration:none;
+      font-weight:600; letter-spacing:.2px;
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12);
+      transition:transform .2s, box-shadow .2s, filter .2s, background .2s, color .2s;
+    }
+    nav a.btn-pill .badge{
+      display:inline-grid; place-items:center; width:1.55rem; height:1.55rem; border-radius:50%;
+      background:rgba(0,0,0,.22); font-size:.95rem; line-height:1;
+    }
+    nav a.btn-pill:hover{
+      background:linear-gradient(135deg,var(--g1),var(--g2));
+      box-shadow:0 8px 18px rgba(255,90,54,.35); transform:translateY(-2px); color:#fff;
+    }
+    nav a.btn-pill.is-filled{
+      background:linear-gradient(135deg,var(--g1),var(--g2));
+      box-shadow:0 8px 18px rgba(255,90,54,.35); color:#fff;
+    }
+    nav a.btn-pill:focus-visible{ outline:3px solid rgba(255,138,0,.45); outline-offset:3px; }
+    /* Variantes opcionales por link */
+    nav a.pill-blue{  --g1:#6a8dff; --g2:#1e63ff; }
+    nav a.pill-green{ --g1:#12d1a0; --g2:#0ea95a; }
+    nav a.pill-purple{ --g1:#9b6bff; --g2:#6b3dff; }
+
+    /* ===== Hero ===== */
+    .hero{
+      background:url('bg-comida.jpg') center/cover no-repeat,#1f1f1f;
+      text-align:center;padding:80px 20px;color:#fff
+    }
+    .hero h1{font-size:3rem;margin-bottom:10px}
+    .hero p{font-size:1.2rem;opacity:.8}
+    .hero-texto{animation:fadeInUp 1.6s ease-out}
+    h1.bienvenida{font-size:2.3rem;color:#e2f0ff;font-weight:600;margin:0}
+    h2.subtitulo{font-size:1.8rem;color:#d9d9d9;margin-top:10px;font-weight:600}
+    .frase{font-size:1.2rem;font-style:italic;margin-top:20px;color:#f08e6f;font-weight:500}
+    @keyframes fadeInUp{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+
+    /* ===== Sección de cards ===== */
+    .menu-section{max-width:1200px;margin:40px auto;padding:0 20px}
+    .menu-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+    .menu-header h2{font-size:2rem;font-weight:700;color:#121212}
+    .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .filters button{
+      background:#fff;border:1px solid #ccc;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:.9rem
+    }
+    .filters button:hover,.filters button.active{background:#ff7043;color:#fff;border-color:#ff7043}
+
+    .cards-container{
+      display:flex;flex-wrap:nowrap;gap:25px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px
+    }
+    .card{
+      scroll-snap-align:start;flex:0 0 auto;width:250px;background:#fff;border-radius:10px;overflow:hidden;
+      box-shadow:0 2px 10px rgba(0,0,0,.1);transition:transform .3s ease
+    }
+    .card:hover{transform:translateY(-5px)}
+    .card img{width:100%;height:170px;object-fit:cover}
+    .card-content{padding:15px}
+    .card-content h3{font-size:1.1rem;margin-bottom:6px}
+    .card-content p{font-size:.9rem;color:#666;margin-bottom:10px}
+    .price{color:#e53935;font-weight:700}
+
+    /* ===== Footer unificado ===== */
+    footer{
+      background:#121212;color:#fff;margin-top:60px;padding:28px 0 18px;
+      border-top:1px solid rgba(255,255,255,.06)
+    }
+    .footer-inner{
+      max-width:1400px;margin:0 auto;padding:0 140px;
+      display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:60px;align-items:start
+    }
+    .footer-col h4{margin:0 0 12px;font-size:1.05rem;font-weight:700}
+    .footer-col p{
+      margin:6px 0;color:#e8e8e8;font-size:.95rem;display:flex;align-items:center;gap:10px
+    }
+    .footer-col a{
+      color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;margin:6px 0;font-weight:500;
+      transition:opacity .2s ease,transform .2s ease
+    }
+    .footer-col a:hover{opacity:.9;transform:translateY(-1px)}
+    .footer-col img.icon{width:22px;height:22px;object-fit:contain;display:block}
+    .ico-pin,.ico-phone{color:#ff5fd2}
+    .ico-mail{color:#b388ff}
+    .footer-copy{
+      align-self:center;text-align:right;color:#a9a9a9;font-size:.92rem;white-space:nowrap;
+      padding-right:120px;
+    }
+
+    /* ===== Popup ===== */
+    .popup-overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;
+      opacity:0;pointer-events:none;transition:opacity .5s ease;z-index:9999
+    }
+    .popup-overlay.mostrar{opacity:1;pointer-events:all}
+    .popup-box{
+      background:#fffefb;border-radius:18px;padding:25px 35px;text-align:center;max-width:300px;
+      box-shadow:0 10px 25px rgba(0,0,0,.2);transform:scale(.8);animation:aparecerVentana .5s ease forwards
+    }
+    .popup-box .emoji{font-size:2.5rem;display:block;margin-bottom:12px}
+    .popup-box h3{font-size:1.3rem;color:#d35400;margin-bottom:10px}
+    .popup-box p{font-size:1rem;color:#333}
+    @keyframes aparecerVentana{to{transform:scale(1)}}
+
+    /* ===== WhatsApp ===== */
+    .whatsapp-float{
+      position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:12px 18px;border-radius:30px;
+      text-decoration:none;font-weight:600;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,.2);z-index:999;
+      display:flex;align-items:center;gap:10px;animation:bounce 2s infinite
+    }
+    .whatsapp-float i{font-size:1.3rem}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+    @media (max-width:1100px){
+      .footer-inner{padding:0 28px;grid-template-columns:1fr;gap:20px}
+      .footer-copy{padding-right:0;text-align:left;white-space:normal}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="img/logo.png" alt="Logo de Soda a los Chizos">
+    </div>
+    <nav>
+      <ul>
+        <li><a class="btn-pill is-filled pill-blue"  href="index.html"><i class="fa-solid fa-house"></i> <span>Inicio</span></a></li>
+        <li><a class="btn-pill"            href="menu.html"><i class="fa-solid fa-utensils"></i> <span>Menú</span></a></li>
+        <li><a class="btn-pill"            href="tipico.html"><span>Semana Patria</span> <span class="badge">🍽️</span></a></li>
+        <li><a class="btn-pill pill-purple" href="sobre_nosotros.html"><i class="fa-solid fa-people-group"></i> <span>Sobre Nosotros</span></a></li>
+        <li><a class="btn-pill pill-green"  href="contacto.html"><i class="fa-solid fa-envelope"></i> <span>Contacto</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-texto">
+      <h1 class="bienvenida">Bienvenidos a Soda los Chizos</h1>
+      <h2 class="subtitulo">Comida típica costarricense hecha con cariño</h2>
+      <p class="frase">¡Donde el sabor se siente en el alma!</p>
+    </div>
+  </section>
+
+  <!-- Menú / Cards -->
+  <section class="menu-section">
+    <div class="menu-header">
+      <h2>Platillos disponibles</h2>
+      <div class="filters">
+        <button class="active" onclick="filtrarCategoria(this,'todo')">Todo</button>
+        <button onclick="filtrarCategoria(this,'desayunos')">Desayunos</button>
+        <button onclick="filtrarCategoria(this,'almuerzos')">Almuerzos</button>
+        <button onclick="filtrarCategoria(this,'bebidas')">Bebidas</button>
+        <button onclick="filtrarCategoria(this,'postres')">Postres</button>
+        <button onclick="filtrarCategoria(this,'navidenos')">Navideños</button>
+        <button onclick="filtrarCategoria(this,'pan')">Panadería</button>
+        <button onclick="filtrarCategoria(this,'sopas')">Sopas</button>
+      </div>
+    </div>
+
+    <div id="cards" class="cards-container">
+      <!-- Cards -->
+      <div class="card" data-categoria="desayunos">
+        <img src="img/pinto.png" alt="Gallo Pinto">
+        <div class="card-content">
+          <h3>Gallo Pinto</h3>
+          <p>Con huevo, natilla y plátano</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="desayunos">
+        <img src="img/salchi.png" alt="Gallos de Salchichón">
+        <div class="card-content">
+          <h3>Gallos de Salchichón</h3>
+          <p>Gallos de Salchichón</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="almuerzos">
+        <img src="img/casados.png" alt="Casados">
+        <div class="card-content">
+          <h3>Casados</h3>
+          <p>Con carne, Chuleta, Pescado, Pollo a la plancha y bistec</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="navidenos">
+        <img src="img/tamal.png" alt="Tamales">
+        <div class="card-content">
+          <h3>Tamales</h3>
+          <p>Tradicionales por encargo (Cerdo y Frijol)</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="navidenos">
+        <img src="img/rompope.png" alt="Rompope">
+        <div class="card-content">
+          <h3>Rompope</h3>
+          <p>Tradicional por encargo</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="navidenos">
+        <img src="img/LASAÑA DE POLLO.jpg" alt="Lasaña de Pollo">
+        <div class="card-content">
+          <h3>Lasaña de Pollo</h3>
+          <p>Tradicional por encargo</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="navidenos">
+        <img src="img/carne.jpg" alt="Lasaña de Carne">
+        <div class="card-content">
+          <h3>Lasaña de Carne</h3>
+          <p>Tradicional por encargo</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="navidenos">
+        <img src="img/queque.png" alt="Queque Navideño">
+        <div class="card-content">
+          <h3>Queque Navideño</h3>
+          <p>Tradicional por encargo</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="pan">
+        <img src="img/pan.png" alt="Pan Casero">
+        <div class="card-content">
+          <h3>Pan Casero</h3>
+          <p>Recién horneado</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="pan">
+        <img src="img/coco.png" alt="Rosquillas de coco">
+        <div class="card-content">
+          <h3>Rosquillas de coco</h3>
+          <p>Recién horneado</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="pan">
+        <img src="img/bizco.png" alt="Bizcocho">
+        <div class="card-content">
+          <h3>Bizcocho</h3>
+          <p>Recién horneado</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="pan">
+        <img src="img/rosqui.png" alt="Rosquillas">
+        <div class="card-content">
+          <h3>Rosquillas</h3>
+          <p>Recién horneadas</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="pan">
+        <img src="img/queso.png" alt="Pan de Queso">
+        <div class="card-content">
+          <h3>Pan de Queso</h3>
+          <p>Recién horneado</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="pan">
+        <img src="img/especie.png" alt="Pan de Especies">
+        <div class="card-content">
+          <h3>Pan de Especies</h3>
+          <p>Recién horneado</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="pan">
+        <img src="img/empanada.png" alt="Empanadas">
+        <div class="card-content">
+          <h3>Empanadas</h3>
+          <p>Recién horneadas (Piña, Dulce de Leche, Chiverre)</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="bebidas">
+        <img src="img/natu.png" alt="Refresco Natural">
+        <div class="card-content">
+          <h3>Refresco Natural</h3>
+          <p>Cas, Chan, Tamarindo y Frutas</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="sopas">
+        <img src="img/mondongo.png" alt="Sopa de Mondongo">
+        <div class="card-content">
+          <h3>Sopa de Mondongo</h3>
+          <p>Especialmente los Sábados y domingos</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="sopas">
+        <img src="img/olla de carne.png" alt="Olla de Carne">
+        <div class="card-content">
+          <h3>Olla de Carne</h3>
+          <p>Verduras frescas con carne en caldo</p>
+        </div>
+      </div>
+
+      <div class="card" data-categoria="postres">
+        <img src="img/tamal asaso.jpg" alt="Tamal Asado">
+        <div class="card-content">
+          <h3>Tamal Asado</h3>
+          <p>Tradicional en cocina de Leña</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p><i class="fa-solid fa-location-dot ico-pin"></i> Heredia, San Isidro</p>
+        <p><i class="fa-solid fa-phone ico-phone"></i> +506 2268-1479</p>
+        <p><i class="fa-solid fa-envelope ico-mail"></i> soda@loschizos.com</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <a href="https://www.facebook.com/sodaloschizos" target="_blank" rel="noopener">
+          <img class="icon" src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"> Facebook
+        </a>
+        <a href="https://www.tiktok.com/@sodaloschizos" target="_blank" rel="noopener">
+          <img class="icon" src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok"> TikTok
+        </a>
+        <a href="https://www.ubereats.com/cr/store/soda-los-chizos/iAvwfp6mR6egpPCGGM0mtQ" target="_blank" rel="noopener">
+          <i class="fa-solid fa-utensils" style="font-size:20px;color:#6bd05e;"></i> Uber Eats
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <p>Comida típica</p>
+        <p>Encargos especiales</p>
+        <p>Panadería artesanal</p>
+      </div>
+
+      <div class="footer-copy">
+        © 2025 Soda a los Chizos. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/50687915064?text=Hola!%20Quisiera%20hacer%20un%20pedido" class="whatsapp-float" target="_blank" rel="noopener">
+    <i class="fab fa-whatsapp"></i> ¿Antojado? ¡Escribinos!
+  </a>
+
+  <!-- Popup -->
+  <div class="popup-overlay" id="popupUber">
+    <div class="popup-box">
+      <span class="emoji">🛵</span>
+      <h3>¡Ya estamos en Uber Eats!</h3>
+      <p>Pedí tus platillos favoritos desde casa 🍽️</p>
+    </div>
+  </div>
+
+  <script>
+    function filtrarCategoria(boton, categoria){
+      document.querySelectorAll('.filters button').forEach(btn=>btn.classList.remove('active'));
+      boton.classList.add('active');
+      document.querySelectorAll('.card').forEach(card=>{
+        const cat = (card.dataset.categoria || '').split(' ');
+        card.style.display = (categoria==='todo' || cat.includes(categoria)) ? 'block' : 'none';
+      });
+    }
+
+    // Popup Uber Eats
+    window.addEventListener('load', ()=>{
+      const popup = document.getElementById('popupUber');
+      popup.classList.add('mostrar');
+      setTimeout(()=>popup.classList.remove('mostrar'), 3500);
+    });
+
+    // Marca activo automáticamente por URL (por si quitás is-filled en alguna página)
+    (function() {
+      const here = location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('nav a.btn-pill').forEach(a => {
+        const file = (a.getAttribute('href') || '').split('/').pop();
+        if (file === here && !a.classList.contains('is-filled')) a.classList.add('is-filled');
+      });
+    })();
+  </script>
+</body>
+</html>

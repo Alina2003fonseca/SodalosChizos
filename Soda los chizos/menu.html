@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú | Soda los Chizos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="img/logo.png" />
+  <style>
+    :root{
+      --pill-g1:#ff8a00; /* default naranja/rojo */
+      --pill-g2:#ff3d3d;
+      --header-bg:#121212;
+    }
+
+    /* ===== BASE ===== */
+    *{box-sizing:border-box}
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--header-bg);
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      color: white;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .logo { display:flex; align-items:center; gap:12px }
+    .logo img {
+      width: 76px; height: 76px; object-fit: contain;
+      animation: flotar 3s ease-in-out infinite;
+    }
+    @keyframes flotar { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+    /* Botón hamburguesa (oculto en desktop) */
+    .nav-toggle{
+      display:none;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      color:#fff; border-radius:12px; padding:10px 12px;
+      font-size:1.15rem; cursor:pointer;
+    }
+    .nav-toggle:focus-visible{ outline:3px solid rgba(255,138,0,.45); outline-offset:3px }
+
+    /* ===== NAV pills (desktop) ===== */
+    nav{ position:relative }
+    .nav-menu{ list-style:none; display:flex; gap:14px; margin:0; padding:0 }
+
+    nav a.btn-pill{
+      --g1: var(--pill-g1); --g2: var(--pill-g2);
+      display:inline-flex; align-items:center; gap:.55rem;
+      padding:.62rem 1.15rem; border-radius:999px;
+      color:#fff; text-decoration:none; font-weight:600; letter-spacing:.2px;
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12);
+      transition:transform .2s, box-shadow .2s, background .2s, color .2s;
+      white-space:nowrap;
+    }
+    nav a.btn-pill .badge{
+      display:inline-grid; place-items:center; width:1.55rem; height:1.55rem; border-radius:50%;
+      background:rgba(0,0,0,.22); font-size:.95rem; line-height:1;
+    }
+    nav a.btn-pill:hover,
+    nav a.btn-pill.is-filled{
+      background:linear-gradient(135deg,var(--g1),var(--g2));
+      box-shadow:0 8px 18px rgba(255,90,54,.35); color:#fff;
+    }
+    nav a.pill-blue{  --g1:#6a8dff; --g2:#1e63ff }
+    nav a.pill-green{ --g1:#12d1a0; --g2:#0ea95a }
+    nav a.pill-purple{ --g1:#9b6bff; --g2:#6b3dff }
+
+    /* ===== Backdrop para móvil ===== */
+    .backdrop{
+      position:fixed; inset:0; background:rgba(0,0,0,.45);
+      opacity:0; pointer-events:none; transition:opacity .2s ease; z-index:900;
+    }
+    .backdrop.show{ opacity:1; pointer-events:auto }
+
+    /* ===== PANEL LATERAL (móvil) ===== */
+    @media (max-width: 900px){
+      header{ padding:10px 14px }
+      .logo img{ width:64px; height:64px }
+
+      /* ocultar menú horizontal */
+      .nav-menu{
+        position:fixed; inset:auto 0 0 auto; top:0;
+        right:0; width:min(84vw, 360px); height:100vh;
+        background:var(--header-bg);
+        padding:84px 16px 16px;
+        flex-direction:column; gap:12px;
+        box-shadow: -10px 0 30px rgba(0,0,0,.35);
+        transform: translateX(100%);
+        transition: transform .25s ease;
+        z-index: 1001;
+      }
+      .nav-menu.open{ transform: translateX(0) }
+
+      .nav-toggle{ display:inline-flex; align-items:center; gap:8px }
+      /* agrandar targets táctiles */
+      nav a.btn-pill{ width:100%; justify-content:center; padding:.9rem 1rem }
+    }
+
+    /* ===== CONTENIDO ===== */
+    .contenido {
+      max-width: 1100px;
+      margin: 24px auto 40px;
+      text-align: center;
+      padding: 0 16px;
+    }
+    .contenido h1 {
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      margin: 10px 0 22px;
+      color: #8b3a3a;
+    }
+    .menu-fotos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .menu-fotos img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      cursor: pointer;
+      animation: zoomAnim 3s ease-in-out infinite;
+    }
+    @keyframes zoomAnim { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
+
+    @media (max-width: 700px){
+      .menu-fotos{ grid-template-columns: 1fr } /* una por fila en móvil */
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #121212;
+      color: white;
+      padding: 28px 16px 18px;
+      margin-top: 50px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 40px;
+      align-items: start;
+    }
+    .footer-col h4 { margin-bottom: 12px; font-size: 1.05rem }
+    .footer-col p {
+      margin: 6px 0; color: #e9e9e9; font-size: 0.95rem;
+      display:flex; align-items:center; gap:8px;
+    }
+    .footer-col a {
+      color: #fff; text-decoration:none; display:flex; align-items:center; gap:8px;
+      margin: 6px 0; font-weight:500; transition: opacity .2s, transform .2s;
+    }
+    .footer-col a:hover { opacity:.9; transform: translateY(-1px) }
+    .footer-col img.icon { width:22px; height:22px; object-fit:contain }
+    .footer-copy{ align-self:center; text-align:right; color:#a9a9a9; font-size:.9rem; white-space:nowrap }
+
+    @media (max-width: 900px) {
+      .footer-inner { grid-template-columns: 1fr; gap: 20px }
+      .footer-copy { text-align: left; white-space: normal }
+    }
+
+    /* WhatsApp flotante */
+    .whatsapp-float {
+      position: fixed; bottom: 18px; right: 18px;
+      background-color: #25D366; color: white;
+      padding: 12px 16px; border-radius: 30px; text-decoration: none;
+      font-weight: 600; font-size: 14px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 850; display: flex; align-items: center; gap: 10px;
+      animation: bounce 2s infinite;
+    }
+    .whatsapp-float i { font-size: 1.3rem }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+
+    @media (max-width: 480px){
+      .whatsapp-float{ padding:10px 12px; font-size:13px }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="img/logo.png" alt="Logo de la soda">
+    </div>
+
+    <!-- Botón hamburguesa (solo se ve en móvil) -->
+    <button class="nav-toggle" id="navToggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+      <i class="fa-solid fa-bars"></i> Menú
+    </button>
+
+    <nav>
+      <ul class="nav-menu" id="menu">
+        <li><a class="btn-pill pill-blue"  href="index.html"><i class="fa-solid fa-house"></i> <span>Inicio</span></a></li>
+        <li><a class="btn-pill is-filled"  href="menu.html"><i class="fa-solid fa-utensils"></i> <span>Menú</span></a></li>
+        <li><a class="btn-pill"            href="tipico.html"><span>Semana Patria</span> <span class="badge">🍽️</span></a></li>
+        <li><a class="btn-pill pill-purple" href="sobre_nosotros.html"><i class="fa-solid fa-people-group"></i> <span>Sobre Nosotros</span></a></li>
+        <li><a class="btn-pill pill-green"  href="contacto.html"><i class="fa-solid fa-envelope"></i> <span>Contacto</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Fondo para cerrar el panel tocando fuera -->
+  <div class="backdrop" id="navBackdrop" hidden></div>
+
+  <section class="contenido">
+    <h1>Nuestro Menú</h1>
+    <div class="menu-fotos">
+      <img src="img/img1.png" alt="Menú parte 1">
+      <img src="img/img2.png" alt="Menú parte 2">
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p><i class="fa-solid fa-location-dot" style="color:#ff5fd2;"></i> Heredia, San Isidro</p>
+        <p><i class="fa-solid fa-phone" style="color:#ff5fd2;"></i> +506 2268-1479</p>
+        <p><i class="fa-solid fa-envelope" style="color:#b388ff;"></i> soda@loschizos.com</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <a href="https://www.facebook.com/sodaloschizos" target="_blank">
+          <img class="icon" src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"> Facebook
+        </a>
+        <a href="https://www.tiktok.com/@sodaloschizos" target="_blank">
+          <img class="icon" src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok"> TikTok
+        </a>
+        <a href="https://www.ubereats.com/cr/store/soda-los-chizos/iAvwfp6mR6egpPCGGM0mtQ" target="_blank">
+          <i class="fa-solid fa-utensils" style="font-size:20px;color:#6bd05e;"></i> Uber Eats
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <p>Comida típica</p>
+        <p>Encargos especiales</p>
+        <p>Panadería artesanal</p>
+      </div>
+
+      <div class="footer-copy">
+        © 2025 Soda a los Chizos. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/50687915064?text=Hola!%20Quisiera%20hacer%20un%20pedido" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i> ¿Antojado? ¡Escribinos!
+  </a>
+
+  <script>
+    // Marca activo automáticamente (por si quitás la clase is-filled)
+    (function() {
+      const here = location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('nav a.btn-pill').forEach(a => {
+        const file = (a.getAttribute('href') || '').split('/').pop();
+        if (file === here && !a.classList.contains('is-filled')) a.classList.add('is-filled');
+      });
+    })();
+
+    // ===== Menú hamburguesa =====
+    const navToggle   = document.getElementById('navToggle');
+    const navMenu     = document.getElementById('menu');
+    const navBackdrop = document.getElementById('navBackdrop');
+
+    function openMenu(){
+      navMenu.classList.add('open');
+      navToggle.setAttribute('aria-expanded','true');
+      navBackdrop.hidden = false;
+      navBackdrop.classList.add('show');
+      document.body.style.overflow='hidden';
+    }
+    function closeMenu(){
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navBackdrop.classList.remove('show');
+      // esperar transición antes de ocultar el backdrop (suave)
+      setTimeout(()=>{ navBackdrop.hidden = true; }, 200);
+      document.body.style.overflow='';
+    }
+
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      expanded ? closeMenu() : openMenu();
+    });
+
+    navBackdrop.addEventListener('click', closeMenu);
+    // Cierra tras tocar un enlace del panel
+    document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', closeMenu));
+
+    // Si se cambia a desktop con el menú abierto, restablecer
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) closeMenu();
+    });
+
+    // Accesible con ESC
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape') closeMenu();
+    });
+  </script>
+</body>
+</html>
